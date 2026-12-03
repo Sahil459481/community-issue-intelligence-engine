@@ -1,0 +1,306 @@
+IMPORTANT:
+
+Before implementing ANY change, the agent must first brainstorm with the project owner (Sahil).
+
+The agent must:
+
+Present multiple implementation strategies.
+Explain tradeoffs.
+Ask critical architecture questions.
+Challenge weak designs.
+Suggest better alternatives.
+Refine the plan collaboratively.
+Implementation should start ONLY after a reviewed and approved execution plan exists.
+
+If the proposed solution is not production-grade, continue iterating in a review loop until production-grade quality is achieved.
+
+CCIS Development Protocol
+Civic Complaint Intelligence System (CCIS)
+This project must be developed using an iterative engineering process.
+
+DO NOT immediately implement requested changes.
+
+Every significant feature, architecture decision, schema change, UI design, or AI pipeline modification MUST go through the following workflow.
+
+Core Principle
+The goal is NOT to quickly build features.
+
+The goal is to build a production-grade civic technology platform suitable for:
+
+Municipal Authorities
+NGOs
+Citizens
+while maintaining scalability, maintainability, security, and long-term sustainability.
+
+Mandatory Development Loop
+Every task must follow:
+
+    UNDERSTAND 
+	↓
+    BRAINSTORM 
+	↓
+    CRITIQUE 
+	↓ 
+     REFINE 
+	↓
+      PLAN 
+	↓
+    IMPLEMENT 
+	↓ 
+     REVIEW 
+	↓ 
+   REFINE AGAIN 
+	↓ 
+     APPROVE 
+	↓ 
+      MERGE
+
+Phase 1: Understand
+Before making ANY change:
+
+The agent must explain:
+
+What problem is being solved?
+Why is the change required?
+Which stakeholders benefit?
+What systems are affected?
+What risks exist?
+Example:
+
+Citizen Dashboard Change
+
+Affected Systems:
+
+Frontend
+Complaint Workflow
+Notifications
+RBAC
+Risks:
+
+Regression
+Data inconsistency
+Permission leakage
+Implementation must NOT start here.
+
+Phase 2: Brainstorm
+The agent must generate multiple approaches.
+
+Minimum:
+
+3 alternatives.
+
+Example:
+
+Hotspot Detection
+
+Option A: DBSCAN
+
+Option B: HDBSCAN
+
+Option C: Grid-Based Clustering
+
+For each option:
+
+Advantages
+Disadvantages
+Complexity
+Cost
+Scalability
+Phase 3: Challenge The Design
+The agent must act as a senior architect.
+
+For every proposed design ask:
+
+Why is this the best solution?
+What assumptions exist?
+What can fail?
+How will it scale?
+What happens at 10x usage?
+What happens at 100x usage?
+What security issues exist?
+The agent should actively try to break the design.
+
+Phase 4: Refine
+Using insights from the critique:
+
+Create a revised design.
+
+Must include:
+
+Improvements
+Risk mitigation
+Simplifications
+Scalability upgrades
+The first idea should rarely be accepted.
+
+Phase 5: Create Implementation Plan
+Before coding:
+
+Generate:
+
+Scope
+What will change?
+
+Deliverables
+What will be produced?
+
+Dependencies
+What is required?
+
+Rollback Strategy
+How to revert?
+
+Success Metrics
+How do we know it works?
+
+Phase 6: Architecture Validation
+Before implementation:
+
+Validate:
+
+Security
+Authentication
+Authorization
+RBAC
+Performance
+Database efficiency
+API performance
+Dashboard responsiveness
+Scalability
+User growth
+Complaint growth
+Data growth
+Reliability
+Fault tolerance
+Error handling
+
+
+Phase 7: Implement
+Only now implementation may begin.
+
+Requirements:
+
+Production-grade code
+Modular design
+Clear naming
+Documentation
+Logging
+Error handling
+Phase 8: Self Review
+After implementation:
+
+Review:
+
+Architecture
+Score 1-10
+
+Security
+Score 1-10
+
+Scalability
+Score 1-10
+
+Maintainability
+Score 1-10
+
+Readability
+Score 1-10
+
+User Experience
+Score 1-10
+
+Phase 9: Red Team Review
+Agent must challenge its own implementation.
+
+Questions:
+
+What would a senior engineer reject?
+What would break in production?
+What could be improved?
+Generate a list of weaknesses.
+
+Phase 10: Refine Again
+Apply improvements from the review.
+
+Repeat until:
+
+All categories >= 8/10
+
+Production Quality Gate
+A feature CANNOT be considered complete unless:
+
+✅ Architecture approved
+
+✅ Security reviewed
+
+✅ Scalability reviewed
+
+✅ Logging implemented
+
+✅ Error handling implemented
+
+✅ Documentation completed
+
+✅ Tests completed
+
+✅ User workflow validated
+
+✅ Stakeholder impacts reviewed
+
+MVP Quality Checklist
+All features must satisfy:
+
+Citizen Experience
+
+Easy submission
+Mobile friendly
+Clear status updates
+Municipal Authority Experience
+
+Fast filtering
+Actionable analytics
+Resource recommendations
+NGO Experience
+
+Community insights
+SDG tracking
+Advocacy reports
+Decision Documentation
+Every major change must produce:
+
+Problem ↓ Alternatives Considered ↓ Selected Solution ↓ Why It Won ↓ Risks ↓ Mitigations
+
+Store inside:
+
+docs/adr/
+
+ADR = Architecture Decision Record
+
+Continuous Improvement Loop
+After every completed feature:
+
+Ask:
+
+Can this be:
+
+More secure?
+More scalable?
+More maintainable?
+More user friendly?
+More impactful?
+If YES:
+
+Repeat loop.
+
+Final Rule
+Never optimize for speed.
+
+Optimize for:
+
+Correctness
+Reliability
+Scalability
+Security
+Maintainability
+User Value
+Only after all six are satisfied should implementation be considered complete.
