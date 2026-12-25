@@ -1,0 +1,11 @@
+{
+  "valid_coord_tickets": 97430,
+  "points_clustered_input": 35000,
+  "sampled_for_dbscan": true,
+  "eps_km": 0.35,
+  "min_samples": 40,
+  "hotspots_found": 50,
+  "noise_pct": 32.02,
+  "hotspot_ticket_share_pct": 67.98,
+  "grid_cells": 31314
+}

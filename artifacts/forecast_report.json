@@ -1,0 +1,40 @@
+{
+  "complete_weeks_total": 47,
+  "train_weeks": 39,
+  "test_weeks": 8,
+  "horizon_weeks": 4,
+  "selected_model": "Naive (Last Week)",
+  "selected_metrics": {
+    "model": "Naive (Last Week)",
+    "mae": 106.12,
+    "rmse": 130.36,
+    "wape_pct": 5.01
+  },
+  "leaderboard": [
+    {
+      "model": "Naive (Last Week)",
+      "mae": 106.12,
+      "rmse": 130.36,
+      "wape_pct": 5.01
+    },
+    {
+      "model": "Moving Average (4-wk)",
+      "mae": 111.31,
+      "rmse": 125.03,
+      "wape_pct": 5.26
+    },
+    {
+      "model": "Linear Drift",
+      "mae": 119.34,
+      "rmse": 147.61,
+      "wape_pct": 5.64
+    },
+    {
+      "model": "ETS (Damped Trend)",
+      "mae": 121.65,
+      "rmse": 143.88,
+      "wape_pct": 5.75
+    }
+  ],
+  "caveat": "Dataset covers 11 months (Jan\u2013Nov 2026), which is < 2 annual cycles. Yearly seasonality cannot be reliably learned yet; weekly baselines and damped ETS are therefore evaluated honestly on an out-of-time holdout."
+}

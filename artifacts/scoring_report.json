@@ -1,0 +1,17 @@
+{
+  "community_boards_scored": 64,
+  "community_boards_excluded_low_volume": 12,
+  "min_board_tickets": 100,
+  "trend_window_days": 60,
+  "normalized_weights": {
+    "volume_per_day": 0.3,
+    "recent_growth": 0.25,
+    "median_resolution_hours": 0.25,
+    "open_backlog_rate": 0.2
+  },
+  "sensitivity_trials": 200,
+  "spearman_rho_median": 0.9521,
+  "spearman_rho_p05": 0.8498,
+  "top10_overlap_mean": 0.8465,
+  "caveat": "Community Board scores are NOT normalized by residential population unless census data is joined; high-density/commercial districts naturally score higher on volume_per_day."
+}

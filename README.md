@@ -29,7 +29,7 @@ Community Issue Intelligence Engine/
 └── LICENSE
 ```
 
-Raw CSVs (`data/`), generated Parquet/JSON/NPY outputs (`artifacts/`), and caches are gitignored so the repository stays lean and reproducible.
+Raw CSVs (`data/`), local embedding caches (`artifacts/*.npy`), and intermediate cleaned datasets are gitignored. Lightweight precomputed dashboard artifacts (`artifacts/*.json` and `artifacts/*.parquet`, ~402 KB total) are committed so the live Streamlit dashboard loads immediately without raw multi-GB CSVs.
 
 ---
 

@@ -1,0 +1,31 @@
+{
+  "mode": "sample",
+  "source_file": "sample_311_nyc_jan_to_dec_2026.csv",
+  "output_file": "data\\processed\\ciie_clean.parquet",
+  "rows_final": 99641,
+  "unique_complaint_types": 179,
+  "unique_issue_templates": 887,
+  "unique_issue_texts": 1580,
+  "date_min": "2026-01-01 15:23:00",
+  "date_max": "2026-11-30 23:55:07",
+  "months_covered": 11,
+  "valid_coords_pct": 97.78,
+  "open_tickets_pct": 5.81,
+  "median_resolution_hours": 7.39,
+  "p90_resolution_hours": 374.75,
+  "null_rates_pct": {
+    "closed_date": 5.26,
+    "descriptor": 1.93,
+    "borough": 0.11,
+    "community_board": 0.11,
+    "zip_code": 0.89,
+    "latitude": 2.22
+  },
+  "rows_read": 100000,
+  "dropped_bad_created_date": 0,
+  "dropped_outside_date_window": 359,
+  "dropped_duplicate_unique_key": 0,
+  "invalid_or_missing_coords": 2211,
+  "flagged_negative_resolution": 41,
+  "flagged_extreme_resolution": 0
+}

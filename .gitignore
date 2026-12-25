@@ -1,10 +1,14 @@
-# Data and generated artifacts (reproducible via pipeline)
+# Raw/processed data and heavy caches (reproducible via pipeline)
 data/
-artifacts/
+artifacts/*.npy
 *.csv
-*.parquet
 *.npy
 *.pkl
+
+# Keep lightweight precomputed dashboard artifacts (~402 KB) tracked for Streamlit Cloud
+!artifacts/
+!artifacts/*.json
+!artifacts/*.parquet
 
 # Python environments and caches
 .venv/

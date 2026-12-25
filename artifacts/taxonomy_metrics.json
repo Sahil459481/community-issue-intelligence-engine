@@ -1,0 +1,142 @@
+{
+  "input_tickets": 99641,
+  "output_tickets": 99641,
+  "rows_preserved_pct": 100.0,
+  "unique_templates_embedded": 887,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "selected_model": "MiniLM + Spherical KMeans (k=22)",
+  "selected_metrics": {
+    "model": "MiniLM + Spherical KMeans (k=22)",
+    "n_clusters": 22,
+    "min_cluster_tickets": 54,
+    "max_cluster_share_pct": 19.54,
+    "template_noise_pct": 0.0,
+    "ticket_noise_pct": 0.0,
+    "silhouette_cosine_raw": 0.2132,
+    "davies_bouldin_raw": 2.6713,
+    "agency_purity_weighted": 0.7595,
+    "agency_ari_templates": 0.2532
+  },
+  "benchmarks": [
+    {
+      "model": "TF-IDF + KMeans (k=14 baseline)",
+      "n_clusters": 14,
+      "min_cluster_tickets": 323,
+      "max_cluster_share_pct": 44.13,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.0773,
+      "davies_bouldin_raw": 4.8918,
+      "agency_purity_weighted": 0.6963,
+      "agency_ari_templates": 0.1401
+    },
+    {
+      "model": "MiniLM + Spherical KMeans (k=10)",
+      "n_clusters": 10,
+      "min_cluster_tickets": 1436,
+      "max_cluster_share_pct": 27.92,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.161,
+      "davies_bouldin_raw": 3.0158,
+      "agency_purity_weighted": 0.737,
+      "agency_ari_templates": 0.2415
+    },
+    {
+      "model": "MiniLM + Agglomerative Cosine (k=10)",
+      "n_clusters": 10,
+      "min_cluster_tickets": 1,
+      "max_cluster_share_pct": 43.92,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.0927,
+      "davies_bouldin_raw": 2.6217,
+      "agency_purity_weighted": 0.6487,
+      "agency_ari_templates": 0.2323
+    },
+    {
+      "model": "MiniLM + Spherical KMeans (k=14)",
+      "n_clusters": 14,
+      "min_cluster_tickets": 587,
+      "max_cluster_share_pct": 35.09,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.1849,
+      "davies_bouldin_raw": 2.659,
+      "agency_purity_weighted": 0.7319,
+      "agency_ari_templates": 0.2305
+    },
+    {
+      "model": "MiniLM + Agglomerative Cosine (k=14)",
+      "n_clusters": 14,
+      "min_cluster_tickets": 1,
+      "max_cluster_share_pct": 34.02,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.1392,
+      "davies_bouldin_raw": 2.3726,
+      "agency_purity_weighted": 0.73,
+      "agency_ari_templates": 0.3894
+    },
+    {
+      "model": "MiniLM + Spherical KMeans (k=18)",
+      "n_clusters": 18,
+      "min_cluster_tickets": 530,
+      "max_cluster_share_pct": 19.24,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.2029,
+      "davies_bouldin_raw": 2.7434,
+      "agency_purity_weighted": 0.7555,
+      "agency_ari_templates": 0.257
+    },
+    {
+      "model": "MiniLM + Agglomerative Cosine (k=18)",
+      "n_clusters": 18,
+      "min_cluster_tickets": 1,
+      "max_cluster_share_pct": 34.02,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.1538,
+      "davies_bouldin_raw": 2.258,
+      "agency_purity_weighted": 0.734,
+      "agency_ari_templates": 0.4172
+    },
+    {
+      "model": "MiniLM + Spherical KMeans (k=22)",
+      "n_clusters": 22,
+      "min_cluster_tickets": 54,
+      "max_cluster_share_pct": 19.54,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.2132,
+      "davies_bouldin_raw": 2.6713,
+      "agency_purity_weighted": 0.7595,
+      "agency_ari_templates": 0.2532
+    },
+    {
+      "model": "MiniLM + Agglomerative Cosine (k=22)",
+      "n_clusters": 22,
+      "min_cluster_tickets": 1,
+      "max_cluster_share_pct": 34.02,
+      "template_noise_pct": 0.0,
+      "ticket_noise_pct": 0.0,
+      "silhouette_cosine_raw": 0.1492,
+      "davies_bouldin_raw": 2.1928,
+      "agency_purity_weighted": 0.7551,
+      "agency_ari_templates": 0.42
+    },
+    {
+      "model": "MiniLM + UMAP10 + HDBSCAN (evaluated on raw 384D)",
+      "n_clusters": 21,
+      "min_cluster_tickets": 58,
+      "max_cluster_share_pct": 23.99,
+      "template_noise_pct": 6.65,
+      "ticket_noise_pct": 4.51,
+      "silhouette_cosine_raw": 0.1962,
+      "davies_bouldin_raw": 2.5141,
+      "agency_purity_weighted": 0.7749,
+      "agency_ari_templates": 0.3095
+    }
+  ]
+}
