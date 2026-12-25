@@ -1,6 +1,21 @@
-﻿data/
+# Data and generated artifacts (reproducible via pipeline)
+data/
+artifacts/
 *.csv
+*.parquet
+*.npy
+*.pkl
+
+# Python environments and caches
 .venv/
 venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
 .ipynb_checkpoints/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

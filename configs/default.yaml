@@ -1,0 +1,74 @@
+# Community Issue Intelligence Engine - Central Configuration
+# All paths are resolved relative to the repository root (no hardcoded absolute paths).
+
+paths:
+  sample_raw_csv: data/processed/sample_311_nyc_jan_to_dec_2026.csv
+  full_raw_csv: data/raw/311_Service_Requests_from_1stJAN_JUN.csv
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+
+ingest:
+  # Truncate to complete calendar months (raw dump ends 2026-12-02 02:06 AM).
+  start_date: "2026-01-01"
+  end_date_exclusive: "2026-12-01"
+  # NYC geographic bounding box for coordinate validation
+  nyc_bbox:
+    lat_min: 40.4774
+    lat_max: 40.9176
+    lon_min: -74.2591
+    lon_max: -73.7004
+  # Exclude extreme/corrupted negative or >365 day durations from resolution stats
+  max_valid_resolution_days: 365
+  chunk_size: 200000
+
+taxonomy:
+  embedding_model: "all-MiniLM-L6-v2"
+  batch_size: 64
+  # Target macro-issue granularity (compared objectively on raw 384D cosine space)
+  candidate_k_values: [10, 14, 18, 22]
+  hdbscan_min_cluster_size: 15
+  hdbscan_min_samples: 5
+  random_state: 42
+  # Only templates with >= 1 occurrence are embedded; labels are ALWAYS merged back to ALL rows.
+  include_additional_details: true
+  top_terms_per_cluster: 4
+
+hotspots:
+  # Proper Haversine distance on radians (earth radius = 6371.0088 km)
+  eps_km: 0.35
+  min_samples: 40
+  # Cap sample fed directly into pairwise DBSCAN to keep runtime snappy on laptops
+  max_points_for_dbscan: 35000
+  random_state: 42
+  # Spatial hex-like grid cell size (approx ~0.5 km) for full-dataset density mapping
+  grid_decimals: 3
+
+scoring:
+  # Minimum total tickets for a Community Board to be scored reliably
+  min_board_tickets: 100
+  # Baseline transparent weights (verified via Spearman rank-stability perturbation analysis)
+  weights:
+    volume_per_day: 0.30
+    recent_growth: 0.25
+    median_resolution_hours: 0.25
+    open_backlog_rate: 0.20
+  # Compare last 60 days vs previous 60 days within complete months
+  trend_window_days: 60
+  # Perturbation checks for sensitivity analysis
+  sensitivity_trials: 200
+  random_state: 42
+
+forecast:
+  # Weekly chronological holdout (last N complete weeks)
+  test_weeks: 8
+  horizon_weeks: 4
+  min_train_weeks: 16
+  # Enable Prophet only if desired (slow first compile on some machines); benchmarked honestly
+  try_prophet: false
+
+recommendations:
+  high_risk_threshold: 65.0
+  moderate_risk_threshold: 45.0
+  high_growth_pct: 15.0
+  high_backlog_pct: 10.0
+  slow_resolution_hours: 72.0
